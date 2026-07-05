@@ -1,1 +1,2 @@
-# vektor
+# vector
+ai startup

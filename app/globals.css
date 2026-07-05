@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-background: #0d0c0b;
+  --color-surface: #141312;
+  --color-surface-raised: #1c1a18;
+  --color-border: #2a2825;
+  --color-text-primary: #f5f0e8;
+  --color-text-secondary: #8c8580;
+  --color-text-tertiary: #4a4642;
+  --color-accent: #e8b84b;
+  --color-accent-dim: #3d2f0f;
+  --color-destructive: #c0392b;
+  --grid-line: rgba(42, 40, 37, 0.42);
+  --grid-dot: rgba(74, 70, 66, 0.52);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--grid-dot) 1px, transparent 0),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:
+    18px 18px,
+    72px 72px,
+    72px 72px;
+  background-position: center top;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+img,
+svg {
+  display: block;
+}
+
+::selection {
+  background-color: rgba(232, 184, 75, 0.24);
+  color: var(--color-text-primary);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(20, 19, 18, 0.72);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+  border: 2px solid var(--color-background);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@layer base {
+  body {
+    @apply text-text-primary;
+  }
+
+  ::marker {
+    color: var(--color-text-tertiary);
+  }
+}
+
+@layer components {
+  .layout-shell {
+    @apply mx-auto w-full max-w-content px-container;
+  }
+
+  .section-eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.32em] text-text-tertiary;
+  }
+
+  .section-heading {
+    @apply font-serif text-display text-text-primary;
+  }
+
+  .section-copy {
+    @apply max-w-[36rem] text-base leading-7 text-text-secondary md:text-[1.0625rem];
+  }
+
+  .surface-panel {
+    @apply rounded-panel border border-border bg-surface shadow-panel-inner;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
